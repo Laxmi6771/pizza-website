@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Domino’s Style Pizza Ordering</title>
+  <style>
+    /* ====== Base reset & variables ====== */
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --brand: #e21b22;    /* Domino’s red */
+      --brand-dark: #b21419;
+      --card-bg: #ffe6e7;  /* light red tint */
+      --accent: #0b74d1;   /* Domino’s blue accent */
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --maxw: 1100px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ====== Header (Flex) ====== */
+    .header {
+      border-bottom: 1px solid #eee;
+      background: #fff;
+    }
+
+    .header__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .logo__mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      box-shadow: var(--shadow);
+    }
+
+    .nav {
+      display: none; /* hidden on small screens */
+      gap: 18px;
+    }
+
+    .nav a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .nav a:hover { background: #f7f7f7; color: var(--text); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #eee;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn--primary {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+    }
+
+    .btn--primary:hover { background: var(--brand-dark); }
+
+    .hamburger {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    /* ====== Hero (Flex) ====== */
+    .hero {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero__text {
+      flex: 1 1 380px;
+      min-width: 280px;
+    }
+
+    .hero__title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+
+    .hero__subtitle {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .hero__cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero__img {
+      flex: 1 1 360px;
+      min-width: 280px;
+      aspect-ratio: 16/10;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(120px 60px at 20% 20%, #fff4f4, transparent 50%),
+        radial-gradient(160px 80px at 80% 30%, #f0f7ff, transparent 55%),
+        linear-gradient(135deg, #fff, #fafafa);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative pizza shape */
+    .hero__img::after {
+      content: "";
+      position: absolute;
+      inset: 12% 18%;
+      border-radius: 50%;
+      background:
+        radial-gradient(closest-side, #ffd5a3 65%, transparent 66%),
+        radial-gradient(closest-side, #e21b22 35%, transparent 36%) 20% 40%/14% 14% no-repeat,
+        radial-gradient(closest-side, #e21b22 35%, transparent 36%) 65% 30%/12% 12% no-repeat,
+        radial-gradient(closest-side, #e21b22 35%, transparent 36%) 50% 70%/13% 13% no-repeat,
+        radial-gradient(closest-side, #ffd700 30%, transparent 31%) 35% 55%/8% 8% no-repeat;
+      box-shadow: inset 0 0 0 16px #f9b54c, 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ====== Order section (Grid) ====== */
+    .section {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .section__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    .section__title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #eee;
+      background: #fff;
+      color: #444;
+      cursor: pointer;
+    }
+    .chip--active { border-color: var(--brand); color: var(--brand); }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card__media {
+      aspect-ratio: 16/9;
+      background:
+        radial-gradient(60px 60px at 70% 30%, #fff, transparent 50%),
+        linear-gradient(135deg, #ffefef, #ffe6e7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .card__body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card__title {
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .card__desc {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card__actions {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      border: 1px solid var(--brand);
+      color: var(--brand);
+    }
+    .btn--ghost:hover { background: #ffecef; }
+
+    /* ====== Footer (Flex) ====== */
+    .footer {
+      border-top: 1px solid #eee;
+      color: var(--muted);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ====== Responsive breakpoints ====== */
+    @media (min-width: 600px) {
+      .nav { display: flex; }
+      .hamburger { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header (Flex) -->
+  <header class="header" role="banner">
+    <div class="header__bar">
+      <div class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <a href="#"><span aria-label="Home">Domino’s</span></a>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#">Order</a>
+        <a href="#">Menu</a>
+        <a href="#">Deals</a>
+        <a href="#">Stores</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn">Sign in</button>
+        <button class="btn btn--primary">Order now</button>
+        <button class="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (Flex) -->
+  <section class="hero">
+    <div class="hero__text">
+      <h1 class="hero__title">Hot, cheesy, and at your door fast</h1>
+      <p class="hero__subtitle">Pick your crust, stack your toppings, and we’ll handle the rest. Fresh bakes, every time.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary">Start your order</button>
+        <button class="btn">View deals</button>
+      </div>
+    </div>
+    <div class="hero__img" aria-hidden="true"></div>
+  </section>
+
+  <!-- Order section (Grid) -->
+  <section class="section" aria-labelledby="order-title">
+    <div class="section__head">
+      <h2 id="order-title" class="section__title">Order</h2>
+      <div class="filters" role="group" aria-label="Filters">
+        <button class="chip chip--active">All</button>
+        <button class="chip">Veg</button>
+        <button class="chip">Non-veg</button>
+        <button class="chip">Pizza mania</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Card 1 -->
+      <article class="card">
+        <div class="card__media">VEG PIZZA</div>
+        <div class="card__body">
+          <h3 class="card__title">Veg pizza</h3>
+          <p class="card__desc">A delight for veggie lovers! Choose from our wide range of delicious vegetarian pizzas—softer and tastier.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <div class="card__media">OUR MENU</div>
+        <div class="card__body">
+          <h3 class="card__title">Pizza mania</h3>
+          <p class="card__desc">Indulge in the mouth-watering Pizza Mania range—the perfect answer to all your food cravings.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="card__media">OUR MENU</div>
+        <div class="card__body">
+          <h3 class="card__title">Non-veg pizzas</h3>
+          <p class="card__desc">Choose your favourite non-veg pizzas with your choice of crusts and toppings—fresh, hot, and loaded.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <div class="card__media">OUR MENU</div>
+        <div class="card__body">
+          <h3 class="card__title">Non-veg pizzas</h3>
+          <p class="card__desc">Choose your favourite non-veg pizzas with your choice of crusts and toppings—fresh, hot, and loaded.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card">
+        <div class="card__media">VEG PIZZA</div>
+        <div class="card__body">
+          <h3 class="card__title">Veg pizza</h3>
+          <p class="card__desc">A delight for veggie lovers! Choose from our wide range of delicious vegetarian pizzas—softer and tastier.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="card__media">OUR MENU</div>
+        <div class="card__body">
+          <h3 class="card__title">Pizza mania</h3>
+          <p class="card__desc">Indulge in the mouth-watering Pizza Mania range—the perfect answer to all your food cravings.</p>
+          <div class="card__actions">
+            <button class="btn btn--ghost">View all</button>
+            <button class="btn btn--primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <small>© 2025 Pizza Co. Fresh bakes, real taste.</small>
+  </footer>
+</body>
+</html>
